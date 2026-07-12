@@ -1,0 +1,754 @@
+/* THE SKY ACE - Design System & Stylesheet (Futuristic Luxury Minimalism) */
+
+/* Strict Cream/Caramel Monochrome Color Tokens */
+:root {
+  --color-bg: #faf6ee;              /* Warm Cream Alabaster background */
+  --color-text-title: #5d4a36;      /* Deep Warm Caramel for headings */
+  --color-text-body: #6e553d;       /* Matte Caramel for body copy (WCAG AA compliant) */
+  --color-divider: #f3ebd9;         /* Notion-style thin border cream */
+  --color-brand-gold: #9c723a;      /* Muted Bronze/Gold for tags */
+  --color-text-muted: rgba(110, 85, 61, 0.68);
+  
+  --font-heading: 'Syne', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  
+  --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: all 0.2s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body {
+  background-image: url('./assets/sky.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--color-text-body);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #c9bda5 #faf6ee;
+}
+
+/* Subtle Vignette Overlay for High-End Camera Depth */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, transparent 35%, rgba(93, 74, 54, 0.04) 100%);
+  pointer-events: none;
+  z-index: 10; /* Sits on top of background but below interactive controls */
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #c9bda5;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-title);
+}
+
+/* --- STREAMING LOADING OVERLAY --- */
+#loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--color-bg);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.loader-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.loader-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(110, 85, 61, 0.1);
+  border-top: 3px solid var(--color-text-title);
+  border-radius: 50%;
+  animation: loader-spin 1s linear infinite;
+}
+
+.loader-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-text-title);
+  text-transform: uppercase;
+}
+
+@keyframes loader-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* --- WEBGL FALLBACK HIDER --- */
+.no-webgl #canvas-container {
+  display: none !important;
+}
+
+/* --- LAYER ARCHITECTURE & Z-INDICES --- */
+
+/* Fixed WebGL Canvas Container (Layer 2 - Binds on top of text, passes events) */
+#canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2; /* Render on top of text (Layer 2) */
+  pointer-events: none; /* Allows click events to fall through to Layer 3 */
+  overflow: hidden;
+}
+
+/* Navigation Header Overlay (Layer 3 - Positioned relative with z-index 3 for clickability) */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 2.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.15em;
+  color: var(--color-text-title);
+  pointer-events: auto;
+  cursor: pointer;
+  position: relative;
+}
+
+.logo::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-text-title);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease;
+}
+
+.logo:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.edition {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--color-text-title);
+  border: 1px solid rgba(110, 85, 61, 0.2);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  pointer-events: auto;
+}
+
+/* Interactive Scroll Content Containers (Layer 1 - z-index: 1) */
+.scroll-container {
+  position: relative;
+  z-index: 1; /* Render behind canvas for 3D overlay (Layer 1) */
+  width: 100%;
+}
+
+.scroll-section {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 10%;
+  overflow: hidden;
+  perspective: 1000px; /* Enable premium 3D perspective for scroll animations */
+}
+
+/* Layout Alignments */
+.section-content {
+  max-width: 540px; /* Increased to fit Notion tables perfectly */
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  opacity: 1; /* Always visible */
+  transform: none; /* No offset */
+}
+
+#hero .section-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.hero-inner {
+  opacity: 1; /* Always visible */
+  transform: none; /* No offset */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.center-align {
+  max-width: 800px;
+  margin: 0 auto;
+  align-items: center;
+  text-align: center;
+}
+
+.left-align {
+  margin-right: auto;
+}
+
+.right-align {
+  margin-left: auto;
+}
+
+/* Typography & Content Styling */
+.gold-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--color-brand-gold);
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.main-title {
+  font-family: var(--font-heading);
+  font-size: 4.8rem; /* Adjusted for luxury sizing */
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  color: var(--color-text-title);
+  text-align: center;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 2.4rem; /* Reduced to prevent ugly word-wrapping inside cards */
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  color: var(--color-text-title);
+}
+
+.large-title {
+  font-size: 3.2rem; /* Adjusted CTA title size */
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--color-text-body);
+}
+
+.body-copy {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--color-text-body);
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+}
+
+.narrow-copy {
+  max-width: 500px;
+  margin-bottom: 2.5rem;
+}
+
+/* --- GLASSMORPHISM SPECIFICATION PANELS --- */
+.glass-panel {
+  background: rgba(250, 246, 238, 0.82); /* Opaque ivory background for legibility */
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(93, 74, 54, 0.12); /* Subtle caramel border */
+  padding: 3rem;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(93, 74, 54, 0.05);
+  max-width: 540px;
+  width: 100%;
+}
+
+/* --- NOTION-STYLE TECHNICAL GRID TABLES --- */
+.notion-grid-table {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid var(--color-divider);
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(255, 253, 249, 0.35);
+  margin-top: 1.5rem;
+}
+
+.table-row {
+  display: flex;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.header-row {
+  background: rgba(110, 85, 61, 0.04);
+}
+
+.table-cell {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--color-text-body);
+}
+
+.header-row .table-cell {
+  color: var(--color-text-title);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.table-cell:first-child {
+  border-right: 1px solid var(--color-divider);
+  font-weight: 700;
+  color: var(--color-text-title);
+}
+
+/* Scroll Prompt Indicator */
+.scroll-prompt {
+  margin-top: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.scroll-text {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: #8e8e93;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, #8e8e93 50%, transparent 50%);
+  background-size: 100% 200%;
+  animation: scroll-line-anim 2.2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+}
+
+@keyframes scroll-line-anim {
+  0% { background-position: 0 100%; }
+  50% { background-position: 0 0%; }
+  100% { background-position: 0 -100%; }
+}
+
+/* --- LIGHT-MODE PREMIUM CTA BUTTON (Charcoal background, white text) --- */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-text-title); /* Charcoal #5d4a36 */
+  color: var(--color-bg); /* Cream #faf6ee */
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  padding: 1.1rem 2.8rem;
+  border-radius: 50px;
+  border: 1px solid var(--color-text-title);
+  box-shadow: 0 10px 25px rgba(93, 74, 54, 0.15);
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  pointer-events: auto; /* Clickable in Layer 3 */
+}
+
+.cta-button:hover {
+  background-color: #433324;
+  border-color: #433324;
+  color: var(--color-bg);
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 15px 30px rgba(93, 74, 54, 0.25);
+}
+
+.cta-button:active {
+  transform: scale(0.98) translateY(0);
+}
+
+/* --- FOOTER PANEL (Premium Apple Design) --- */
+.footer {
+  width: 100%;
+  border-top: 1px solid var(--color-divider);
+  background: rgba(250, 246, 238, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 1.1rem 5%; /* Reduced padding */
+  position: relative;
+  z-index: 3;
+  pointer-events: auto;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.copyright, .credits {
+  font-size: 0.65rem; /* Reduced font size */
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.footer-link {
+  font-size: 0.65rem; /* Reduced font size */
+  font-weight: 600;
+  color: var(--color-text-title);
+  text-decoration: none;
+  transition: var(--transition-fast);
+  letter-spacing: 0.02em;
+}
+
+.footer-link:hover {
+  color: var(--color-brand-gold);
+}
+
+.footer-separator {
+  font-size: 0.65rem; /* Reduced font size */
+  color: var(--color-divider);
+  user-select: none;
+}
+
+/* --- RESPONSIVE & MOBILE OPTIMIZATIONS --- */
+@media (max-width: 1024px) {
+  .main-title {
+    font-size: 4rem;
+  }
+  .section-title {
+    font-size: 2.8rem;
+  }
+  .large-title {
+    font-size: 3.5rem;
+  }
+  .scroll-section {
+    padding: 0 8%;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 1.25rem 1.5rem;
+  }
+  .logo {
+    font-size: 0.95rem;
+  }
+  .edition {
+    font-size: 0.6rem;
+    padding: 0.25rem 0.5rem;
+  }
+  
+  .scroll-section {
+    padding: 0 5%;
+    align-items: flex-start;
+    padding-top: 12vh; /* Align card below header elements */
+  }
+  
+  .glass-panel {
+    width: 100%;
+    background: rgba(250, 246, 238, 0.92); /* Solidify card for readability overlay */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(93, 74, 54, 0.12);
+    box-shadow: 0 10px 20px rgba(93, 74, 54, 0.06);
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.8rem;
+  }
+  
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .center-align {
+    margin-top: 2vh;
+  }
+  
+  .main-title {
+    font-size: 2.2rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .section-title {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .large-title {
+    font-size: 2.2rem;
+  }
+  
+  .body-copy {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  
+  .table-cell {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+  
+  .notion-grid-table {
+    margin-top: 1rem;
+  }
+  
+  .scroll-prompt {
+    margin-top: 1.5rem;
+  }
+  
+  .scroll-line {
+    height: 40px;
+  }
+  
+  .cta-button {
+    padding: 0.9rem 2.2rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* --- ARTIFICIAL BACKGROUND BIRDS --- */
+#birds-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1; /* Behind scroll container (z-index: 1 vs z-index: 2 for text cards) */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bird {
+  position: absolute;
+  top: 30%;
+  left: -10%;
+  width: 32px;
+  height: 16px;
+  will-change: transform;
+}
+
+/* Wing flapping animation using a simple CSS border folding trick */
+.bird-wings {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.bird-wings::before,
+.bird-wings::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  border-top: 1.5px solid var(--color-text-title); /* Caramel brown line for wings */
+  border-radius: 50% 50% 0 0;
+  transform-origin: right bottom;
+  animation: flap 0.6s ease-in-out infinite alternate;
+}
+
+.bird-wings::before {
+  left: 0;
+  transform-origin: right bottom;
+}
+
+.bird-wings::after {
+  right: 0;
+  transform-origin: left bottom;
+  border-radius: 50% 50% 0 0;
+  animation-name: flap-reverse;
+}
+
+@keyframes flap {
+  0% { transform: rotate(-25deg) translateY(0); }
+  100% { transform: rotate(25deg) translateY(-3px); }
+}
+
+@keyframes flap-reverse {
+  0% { transform: rotate(25deg) translateY(0); }
+  100% { transform: rotate(-25deg) translateY(-3px); }
+}
+
+/* Flight paths across the screen (parallax speeds and delays) */
+.bird-1 {
+  top: 25%;
+  animation: fly-across-1 18s linear infinite;
+  transform: scale(0.65); /* Small/Far away */
+  opacity: 0.45;
+}
+
+.bird-2 {
+  top: 48%;
+  animation: fly-across-2 24s linear infinite;
+  animation-delay: 5s;
+  transform: scale(0.45); /* Even smaller */
+  opacity: 0.35;
+}
+
+.bird-3 {
+  top: 65%;
+  animation: fly-across-1 21s linear infinite;
+  animation-delay: 10s;
+  transform: scale(0.55);
+  opacity: 0.4;
+}
+
+@keyframes fly-across-1 {
+  0% { transform: translateX(-10vw) translateY(0) scale(0.65); }
+  50% { transform: translateX(50vw) translateY(-40px) scale(0.65); }
+  100% { transform: translateX(110vw) translateY(0) scale(0.65); }
+}
+
+@keyframes fly-across-2 {
+  0% { transform: translateX(-10vw) translateY(0) scale(0.45); }
+  50% { transform: translateX(50vw) translateY(50px) scale(0.45); }
+  100% { transform: translateX(110vw) translateY(0) scale(0.45); }
+}
+
+/* --- ARTIFICIAL BACKGROUND CLOUDS --- */
+#bg-clouds-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1; /* Behind scroll container (z-index: 1 vs z-index: 2 for text cards) */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bg-cloud {
+  position: absolute;
+  background: radial-gradient(circle, rgba(255, 253, 249, 0.45) 0%, rgba(255, 254, 252, 0.12) 50%, rgba(255, 254, 252, 0) 70%);
+  filter: blur(35px);
+  -webkit-filter: blur(35px);
+  border-radius: 50%;
+  will-change: transform;
+}
+
+/* Varied sizes, top margins, drift durations, and delays for 3D parallax sky depth */
+.bg-cloud-1 {
+  width: 420px;
+  height: 260px;
+  top: 15%;
+  left: -35%;
+  animation: drift-cloud 55s linear infinite;
+  opacity: 0.55;
+}
+
+.bg-cloud-2 {
+  width: 620px;
+  height: 380px;
+  top: 38%;
+  left: -45%;
+  animation: drift-cloud 75s linear infinite;
+  animation-delay: -15s;
+  opacity: 0.4;
+}
+
+.bg-cloud-3 {
+  width: 360px;
+  height: 220px;
+  top: 68%;
+  left: -30%;
+  animation: drift-cloud 42s linear infinite;
+  animation-delay: -5s;
+  opacity: 0.45;
+}
+
+.bg-cloud-4 {
+  width: 520px;
+  height: 320px;
+  top: 5%;
+  left: -40%;
+  animation: drift-cloud 62s linear infinite;
+  animation-delay: -25s;
+  opacity: 0.35;
+}
+
+@keyframes drift-cloud {
+  0% {
+    transform: translateX(-15vw) translateY(0);
+  }
+  50% {
+    transform: translateX(55vw) translateY(25px);
+  }
+  100% {
+    transform: translateX(115vw) translateY(0);
+  }
+}

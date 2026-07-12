@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE SKY ACE // Immersive 3D Experience</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="THE SKY ACE - An immersive scroll-driven 3D showcase of the legendary 1917 biplane. Experience premium WebGL studio rendering and technical airframe specifications.">
+  <meta name="keywords" content="Sky Ace, Biplane, Vintage Aviation, WebGL, Three.js, GSAP, ScrollTrigger, Interactive 3D">
+  <meta name="author" content="Muhammad Mudassir paray">
+  
+  <!-- Google Fonts: Syne (Massive wide headings) & Plus Jakarta Sans (Geometric specifications/body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css?v=3">
+  
+  <!-- Import Map for modern Three.js via ES Modules -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Loading Screen Overlay -->
+  <div id="loading-screen" aria-live="assertive" aria-busy="true">
+    <div class="loader-container">
+      <div class="loader-spinner" aria-hidden="true"></div>
+      <p class="loader-text">STREAMING 3D ASSETS... <span id="loading-progress">0%</span></p>
+    </div>
+  </div>
+
+
+  <!-- Fixed WebGL Canvas Container (Layer 2 - Rendering on top of text) -->
+  <div id="canvas-container" aria-hidden="true"></div>
+
+  <!-- Background Birds Container (Layer 1 - behind cards) -->
+  <div id="birds-container" aria-hidden="true">
+    <div class="bird bird-1">
+      <div class="bird-wings"></div>
+    </div>
+    <div class="bird bird-2">
+      <div class="bird-wings"></div>
+    </div>
+    <div class="bird bird-3">
+      <div class="bird-wings"></div>
+    </div>
+  </div>
+
+  <!-- Background Clouds Container (Layer 1 - behind cards) -->
+  <div id="bg-clouds-container" aria-hidden="true">
+    <div class="bg-cloud bg-cloud-1"></div>
+    <div class="bg-cloud bg-cloud-2"></div>
+    <div class="bg-cloud bg-cloud-3"></div>
+    <div class="bg-cloud bg-cloud-4"></div>
+  </div>
+
+  <!-- Navigation Header Overlay (Layer 3 - Clickable links) -->
+  <header class="header">
+    <div class="logo" role="banner" aria-label="The Sky Ace Logo">THE SKY ACE</div>
+    <div class="edition" aria-label="Edition Info">EDITION 01</div>
+  </header>
+
+  <!-- Interactive Scroll Content Sections (Layer 1 - Positioned underneath canvas) -->
+  <main class="scroll-container">
+    
+    <!-- SECTION 1: Hero (Center View) -->
+    <section class="scroll-section" id="hero" aria-label="Hero Section">
+      <div class="section-content center-align">
+        <div class="hero-inner">
+          <span class="gold-tag">HISTORIC CRAFT</span>
+          <h1 class="main-title">THE SKY ACE</h1>
+          <p class="subtitle">EST. 1917 // AVIATION MINIMALISM</p>
+          <div class="scroll-prompt" aria-hidden="true">
+            <span class="scroll-text">SCROLL TO COMMENCE</span>
+            <div class="scroll-line"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Airframe Specs (Notion-style grid table, left align) -->
+    <section class="scroll-section" id="airframe" aria-label="Airframe Technical Specifications">
+      <div class="section-content left-align glass-panel">
+        <span class="gold-tag">01 / STRUCTURAL SPECS</span>
+        <h2 class="section-title">THE AIRFRAME</h2>
+        <p class="body-copy">
+          Designed with a structural core of spruce wood spars, cross-braced steel wiring, and hand-stretched canvas. Engineered for maximum lift and responsive manual control.
+        </p>
+        
+        <!-- Notion-style Specifications Table -->
+        <div class="notion-grid-table" role="table" aria-label="Airframe Technical Specifications">
+          <div class="table-row header-row" role="row">
+            <div class="table-cell" role="columnheader">Specification</div>
+            <div class="table-cell" role="columnheader">Measurement</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">WINGSPAN</div>
+            <div class="table-cell" role="cell">8.2 METERS</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">EMPTY WEIGHT</div>
+            <div class="table-cell" role="cell">620 KG</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">AIRFRAME COMPOSITION</div>
+            <div class="table-cell" role="cell">SPRUCE & CANVAS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Engine & Power (Right align specs table) -->
+    <section class="scroll-section" id="engine" aria-label="Engine and Propulsion Specifications">
+      <div class="section-content right-align glass-panel">
+        <span class="gold-tag">02 / POWER SYSTEMS</span>
+        <h2 class="section-title">POWERPLANT</h2>
+        <p class="body-copy">
+          Propelled by a custom-engineered rotary engine coupled to a double-blade wooden propeller. Leverages raw rotary dynamics to deliver direct mechanical torque.
+        </p>
+        
+        <!-- Notion-style Specifications Table -->
+        <div class="notion-grid-table" role="table" aria-label="Propulsion Specifications">
+          <div class="table-row header-row" role="row">
+            <div class="table-cell" role="columnheader">Parameter</div>
+            <div class="table-cell" role="columnheader">Detail</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">PROPELLER</div>
+            <div class="table-cell" role="cell">2.4M BEECHWOOD</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">MAX SPEED</div>
+            <div class="table-cell" role="cell">185 KM/H</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">ENGINE DESIGN</div>
+            <div class="table-cell" role="cell">9-CYL ROTARY</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Combat Record (Left align specs table) -->
+    <section class="scroll-section" id="combat" aria-label="World War One Combat Record">
+      <div class="section-content left-align glass-panel">
+        <span class="gold-tag">03 / WORLD WAR I ACTION</span>
+        <h2 class="section-title">COMBAT HISTORY</h2>
+        <p class="body-copy">
+          Deployed in 1917 as a premier fighter scout. Fought in the heavy air battles of the Western Front, proving itself crucial for securing allied air superiority.
+        </p>
+        
+        <div class="notion-grid-table" role="table" aria-label="Combat Statistics">
+          <div class="table-row header-row" role="row">
+            <div class="table-cell" role="columnheader">History</div>
+            <div class="table-cell" role="columnheader">Detail</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">DEPLOYED</div>
+            <div class="table-cell" role="cell">1917–1918</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">THEATER</div>
+            <div class="table-cell" role="cell">WESTERN FRONT</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">DOGFIGHT WINS</div>
+            <div class="table-cell" role="cell">RFC SCOUT DOMINANCE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Armament & Gear (Right align specs table) -->
+    <section class="scroll-section" id="armament" aria-label="Armament Specifications">
+      <div class="section-content right-align glass-panel">
+        <span class="gold-tag">04 / TACTICAL ARSENAL</span>
+        <h2 class="section-title">ARMAMENT</h2>
+        <p class="body-copy">
+          Armed with twin synchronized Vickers machine guns firing through the propeller arc. Powered by Constantinesco hydraulic synchronizer gear for reliable front fire.
+        </p>
+        
+        <div class="notion-grid-table" role="table" aria-label="Armament Details">
+          <div class="table-row header-row" role="row">
+            <div class="table-cell" role="columnheader">System</div>
+            <div class="table-cell" role="columnheader">Specification</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">WEAPONRY</div>
+            <div class="table-cell" role="cell">TWIN 7.7MM VICKERS</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">SYNCHRONIZER</div>
+            <div class="table-cell" role="cell">CONSTANTINESCO GEAR</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">FIRE CAPABILITY</div>
+            <div class="table-cell" role="cell">FORWARD INTERRUPTER</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Historical Legacy (Left align specs table) -->
+    <section class="scroll-section" id="legacy" aria-label="Historical Legacy">
+      <div class="section-content left-align glass-panel">
+        <span class="gold-tag">05 / AVIATION LEGACY</span>
+        <h2 class="section-title">OPERATIONAL LEGACY</h2>
+        <p class="body-copy">
+          Flown by legendary allied air aces who recorded hundreds of aerial victories. It remains a historical masterpiece and a symbol of early aviation design.
+        </p>
+        
+        <div class="notion-grid-table" role="table" aria-label="Operational Records">
+          <div class="table-row header-row" role="row">
+            <div class="table-cell" role="columnheader">Legacy</div>
+            <div class="table-cell" role="columnheader">Detail</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">FAMOUS SQUADRONS</div>
+            <div class="table-cell" role="cell">RFC NO. 70 SQUADRON</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">NOTABLE PILOTS</div>
+            <div class="table-cell" role="cell">ALLIED ACES</div>
+          </div>
+          <div class="table-row" role="row">
+            <div class="table-cell" role="rowheader">LEGACY VALUE</div>
+            <div class="table-cell" role="cell">MUSEUM MASTERPIECE</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Final Sortie / CTA (Center aligned) -->
+    <section class="scroll-section" id="sortie" aria-label="Take Action">
+      <div class="section-content center-align">
+        <span class="gold-tag">TAKE CONTROL</span>
+        <h2 class="section-title large-title">READY TO SOAR</h2>
+        <p class="body-copy narrow-copy">
+          Step into the open cockpit, align the sights, and experience the pure mechanics of early aviation flight.
+        </p>
+        <a href="#" class="cta-button" id="cta-fly" aria-label="Launch flight simulation experience">
+          <span class="btn-text">FLY OUT NOW &gt;</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Premium Apple-Style Footer Section -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-bottom">
+        <p class="copyright">© 2026 The Sky Ace. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <span class="footer-separator">|</span>
+          <a href="https://github.com/mudassir131-dev" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <span class="footer-separator">|</span>
+          <a href="https://instagram.com/mud4sssir7" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
+        </div>
+        <p class="credits">Designed & maintained by Muhammad Mudassir paray</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP & ScrollTrigger scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Main Application Script (ES Module with cache-buster) -->
+  <script type="module" src="script.js?v=13"></script>
+
+</body>
+</html>
